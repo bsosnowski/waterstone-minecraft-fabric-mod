@@ -160,14 +160,31 @@ public class WaterStoneGameTest {
 
 	@GameTest
 	public void returnTripLandsInOriginalPortal(GameTestHelper helper) {
-		buildFrame(helper, Blocks.PRISMARINE);
-		useKeyOnBottomFrame(helper, helper.makeMockPlayer(GameType.SURVIVAL), new ItemStack(ModItems.TIDE_KEY));
-		BlockPos entry = helper.absolutePos(new BlockPos(2, 2, Z));
-		WaterstonePortalBlock portal = (WaterstonePortalBlock) ModBlocks.SKY_SEA_PORTAL;
+		// Other tests run side by side and light Sky Sea portals of their own. Portals link to the closest portal
+		// (like the Nether), so this round trip happens thousands of blocks away from them.
 		ServerLevel overworld = helper.getLevel();
+		BlockPos origin = helper.absolutePos(BlockPos.ZERO).offset(4096, 0, 4096).atY(120);
+		for (int i = 0; i < 4; i++) {
+			overworld.setBlockAndUpdate(origin.east(i), Blocks.PRISMARINE.defaultBlockState());
+			overworld.setBlockAndUpdate(origin.east(i).above(4), Blocks.PRISMARINE.defaultBlockState());
+		}
+		for (int y = 1; y <= 3; y++) {
+			overworld.setBlockAndUpdate(origin.above(y), Blocks.PRISMARINE.defaultBlockState());
+			overworld.setBlockAndUpdate(origin.east(3).above(y), Blocks.PRISMARINE.defaultBlockState());
+		}
+		Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+		ItemStack key = new ItemStack(ModItems.TIDE_KEY);
+		player.setItemInHand(InteractionHand.MAIN_HAND, key);
+		BlockPos bottom = origin.east(1);
+		key.useOn(new UseOnContext(player, InteractionHand.MAIN_HAND,
+				new BlockHitResult(Vec3.atCenterOf(bottom).add(0, 0.5, 0), Direction.UP, bottom, false)));
+		BlockPos entry = origin.offset(1, 1, 0);
+		helper.assertTrue(overworld.getBlockState(entry).is(ModBlocks.SKY_SEA_PORTAL), "Entry portal should be lit at " + entry);
+		WaterstonePortalBlock portal = (WaterstonePortalBlock) ModBlocks.SKY_SEA_PORTAL;
 
 		// Overworld -> Sky Sea: builds (and remembers) an exit portal there.
-		var pig = helper.spawn(EntityTypes.PIG, new BlockPos(2, 2, Z));
+		var pig = EntityTypes.PIG.create(overworld, EntitySpawnReason.COMMAND);
+		pig.snapTo(Vec3.atBottomCenterOf(entry));
 		TeleportTransition there = portal.getPortalDestination(overworld, pig, entry);
 		helper.assertTrue(there != null && there.newLevel().dimension() == ModDimensions.SKY_SEA, "First trip should lead to the Sky Sea");
 		ServerLevel skySea = there.newLevel();
@@ -176,13 +193,15 @@ public class WaterStoneGameTest {
 		helper.assertTrue(exitPortal.isPresent(), "Exit portal should be remembered in the Sky Sea near " + arrival);
 
 		// Sky Sea -> Overworld: must come back to the portal we lit, not build a new one.
+		int overworldPortals = PortalLinkData.get(overworld).positions(PortalType.SKY_SEA).size();
 		var traveller = EntityTypes.PIG.create(skySea, EntitySpawnReason.COMMAND);
 		traveller.snapTo(Vec3.atBottomCenterOf(exitPortal.get()));
 		TeleportTransition back = portal.getPortalDestination(skySea, traveller, exitPortal.get());
 		helper.assertTrue(back != null && back.newLevel().dimension() == overworld.dimension(), "Return trip should lead to the Overworld");
 		BlockPos landed = BlockPos.containing(back.position());
 		helper.assertTrue(landed.distManhattan(entry) <= 3, "Should land in the original portal at " + entry + ", landed at " + landed);
-		helper.assertTrue(PortalLinkData.get(overworld).positions(PortalType.SKY_SEA).size() >= 1, "Overworld portal should stay registered");
+		helper.assertTrue(PortalLinkData.get(overworld).positions(PortalType.SKY_SEA).size() == overworldPortals,
+				"Return trip must not build another Overworld portal");
 		helper.succeed();
 	}
 
