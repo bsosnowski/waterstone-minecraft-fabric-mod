@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:add",
+  "left": {
+    "type": "minecraft:gradient",
+    "axis": "y",
+    "from_coordinate": -64,
+    "from_value": 4.0,
+    "to_coordinate": 128,
+    "to_value": -8.0
+  },
+  "right": {
+    "type": "minecraft:add",
+    "left": 1.875,
+    "right": {
+      "type": "minecraft:add",
+      "left": {
+        "type": "minecraft:mul",
+        "left": {
+          "type": "minecraft:noise",
+          "noise": "waterstone:sky_sea/seabed",
+          "xz_scale": 1.0,
+          "y_scale": 0.0
+        },
+        "right": 0.875
+      },
+      "right": {
+        "type": "minecraft:mul",
+        "left": "waterstone:sky_sea/trench",
+        "right": -1.375
+      }
+    }
+  }
+}

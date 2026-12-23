@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:add",
+  "left": {
+    "type": "minecraft:add",
+    "left": {
+      "type": "minecraft:noise",
+      "noise": "waterstone:sky_sea/island_shape",
+      "xz_scale": 1.0,
+      "y_scale": 0.5
+    },
+    "right": -0.1
+  },
+  "right": {
+    "type": "minecraft:add",
+    "left": "waterstone:sky_sea/island_profile",
+    "right": "waterstone:sky_sea/archipelago_mask"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "waterstone:quartzite",
+  "result": {
+    "id": "waterstone:polished_quartzite"
+  }
+}

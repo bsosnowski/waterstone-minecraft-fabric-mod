@@ -1,0 +1,27 @@
+{
+  "parent": "minecraft:story/root",
+  "criteria": {
+    "entered_stone_reach": {
+      "conditions": {
+        "to": "waterstone:stone_reach"
+      },
+      "trigger": "minecraft:changed_dimension"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.waterstone.enter_stone_reach.description"
+    },
+    "icon": {
+      "id": "waterstone:stone_key"
+    },
+    "title": {
+      "translate": "advancements.waterstone.enter_stone_reach.title"
+    }
+  },
+  "requirements": [
+    [
+      "entered_stone_reach"
+    ]
+  ]
+}

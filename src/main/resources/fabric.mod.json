@@ -1,0 +1,31 @@
+{
+	"schemaVersion": 1,
+	"id": "waterstone",
+	"version": "${version}",
+	"name": "Water & Stone",
+	"description": "Two new dimensions: Sky Sea, with floating islands over an endless ocean, and Stone Reach, with rocky peaks above and deep caverns below. Reach them through portals made of vanilla blocks.",
+	"authors": [
+		"sosen"
+	],
+	"contact": {},
+	"license": "MIT",
+	"icon": "assets/waterstone/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.waterstone.WaterStone"
+		],
+		"client": [
+			"com.waterstone.client.WaterStoneClient"
+		],
+		"fabric-datagen": [
+			"com.waterstone.datagen.WaterStoneDataGenerator"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.4.1",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}

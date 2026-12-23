@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "C": "minecraft:prismarine_crystals",
+    "N": "minecraft:nautilus_shell",
+    "S": "minecraft:prismarine_shard"
+  },
+  "pattern": [
+    " C ",
+    "SNS",
+    " S "
+  ],
+  "result": {
+    "id": "waterstone:tide_key"
+  }
+}

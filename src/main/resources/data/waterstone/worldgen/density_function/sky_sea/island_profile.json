@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:mul",
+  "left": -1.0,
+  "right": {
+    "type": "minecraft:square",
+    "input": {
+      "type": "minecraft:mul",
+      "left": 2.0,
+      "right": {
+        "type": "minecraft:half_negative",
+        "input": {
+          "type": "minecraft:mul",
+          "left": {
+            "type": "minecraft:sub",
+            "left": "minecraft:y",
+            "right": "waterstone:sky_sea/island_altitude"
+          },
+          "right": 0.041666666666666664
+        }
+      }
+    }
+  }
+}

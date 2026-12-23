@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "waterstone:island_stone",
+    "waterstone:island_stone_bricks",
+    "waterstone:quartzite",
+    "waterstone:polished_quartzite",
+    "waterstone:cave_crystal"
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "parent": "minecraft:story/root",
+  "criteria": {
+    "entered_sky_sea": {
+      "conditions": {
+        "to": "waterstone:sky_sea"
+      },
+      "trigger": "minecraft:changed_dimension"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.waterstone.enter_sky_sea.description"
+    },
+    "icon": {
+      "id": "waterstone:tide_key"
+    },
+    "title": {
+      "translate": "advancements.waterstone.enter_sky_sea.title"
+    }
+  },
+  "requirements": [
+    [
+      "entered_sky_sea"
+    ]
+  ]
+}

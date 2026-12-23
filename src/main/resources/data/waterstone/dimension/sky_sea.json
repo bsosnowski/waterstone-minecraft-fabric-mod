@@ -1,0 +1,102 @@
+{
+  "type": "waterstone:sky_sea",
+  "generator": {
+    "type": "minecraft:noise",
+    "biome_source": {
+      "type": "minecraft:multi_noise",
+      "biomes": [
+        {
+          "biome": "waterstone:sky_sea_islands",
+          "parameters": {
+            "temperature": [
+              -1.0,
+              1.0
+            ],
+            "humidity": [
+              -1.0,
+              1.0
+            ],
+            "continentalness": [
+              -1.0,
+              1.0
+            ],
+            "erosion": [
+              -1.0,
+              1.0
+            ],
+            "weirdness": [
+              -1.0,
+              1.0
+            ],
+            "depth": [
+              0.5,
+              1.0
+            ],
+            "offset": 0.0
+          }
+        },
+        {
+          "biome": "waterstone:sky_sea_ocean",
+          "parameters": {
+            "temperature": [
+              -1.0,
+              0.12
+            ],
+            "humidity": [
+              -1.0,
+              1.0
+            ],
+            "continentalness": [
+              -1.0,
+              1.0
+            ],
+            "erosion": [
+              -1.0,
+              1.0
+            ],
+            "weirdness": [
+              -1.0,
+              1.0
+            ],
+            "depth": [
+              0.0,
+              0.5
+            ],
+            "offset": 0.0
+          }
+        },
+        {
+          "biome": "waterstone:sky_sea_reef",
+          "parameters": {
+            "temperature": [
+              0.12,
+              1.0
+            ],
+            "humidity": [
+              -1.0,
+              1.0
+            ],
+            "continentalness": [
+              -1.0,
+              1.0
+            ],
+            "erosion": [
+              -1.0,
+              1.0
+            ],
+            "weirdness": [
+              -1.0,
+              1.0
+            ],
+            "depth": [
+              0.0,
+              0.5
+            ],
+            "offset": 0.0
+          }
+        }
+      ]
+    },
+    "settings": "waterstone:sky_sea"
+  }
+}

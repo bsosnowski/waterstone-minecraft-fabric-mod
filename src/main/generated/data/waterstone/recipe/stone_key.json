@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "A": "minecraft:amethyst_shard",
+    "D": "minecraft:cobbled_deepslate",
+    "I": "minecraft:iron_ingot"
+  },
+  "pattern": [
+    " A ",
+    "IDI",
+    " I "
+  ],
+  "result": {
+    "id": "waterstone:stone_key"
+  }
+}

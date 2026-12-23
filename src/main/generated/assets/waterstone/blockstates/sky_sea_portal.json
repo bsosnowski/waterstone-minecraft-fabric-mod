@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "waterstone:block/sky_sea_portal_ns"
+    },
+    "axis=z": {
+      "model": "waterstone:block/sky_sea_portal_ew"
+    }
+  }
+}

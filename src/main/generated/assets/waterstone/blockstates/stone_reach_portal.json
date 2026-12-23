@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "waterstone:block/stone_reach_portal_ns"
+    },
+    "axis=z": {
+      "model": "waterstone:block/stone_reach_portal_ew"
+    }
+  }
+}

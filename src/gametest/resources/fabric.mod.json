@@ -1,0 +1,22 @@
+{
+	"schemaVersion": 1,
+	"id": "waterstone-test",
+	"version": "1.0.0",
+	"name": "Water & Stone tests",
+	"environment": "*",
+	"entrypoints": {
+		"fabric-gametest": [
+			"com.waterstone.test.WaterStoneGameTest",
+			"com.waterstone.test.TerrainPreviewTest"
+		],
+		"fabric-client-gametest": [
+			"com.waterstone.test.WaterStoneClientGameTest"
+		]
+	},
+	"depends": {
+		"waterstone": "*"
+	},
+	"mixins": [
+		"waterstone-test.mixins.json"
+	]
+}

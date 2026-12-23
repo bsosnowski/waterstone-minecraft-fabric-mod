@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "waterstone:stone_peaks",
+    "waterstone:tuff_badlands",
+    "waterstone:gravel_canyons",
+    "waterstone:crystal_caverns"
+  ]
+}

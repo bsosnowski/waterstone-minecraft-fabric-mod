@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "waterstone:island_stone",
+  "result": {
+    "id": "waterstone:island_stone_bricks"
+  }
+}

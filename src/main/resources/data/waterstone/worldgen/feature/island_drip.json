@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:spring_feature",
+  "state": {
+    "id": "minecraft:water",
+    "properties": {
+      "level": "8",
+      "source": "true"
+    }
+  },
+  "requires_block_below": false,
+  "rock_count": 4,
+  "hole_count": 1,
+  "valid_blocks": [
+    "waterstone:island_stone",
+    "minecraft:dirt",
+    "minecraft:grass_block"
+  ]
+}
